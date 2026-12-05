@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>舰长管理台</title>
+<style>
+:root{--bg:#f6f7f9;--c:#fff;--t:#1d2129;--m:#7a828e;--b:#e3e6ea;--p:#3b82f6;--ok:#16a34a;--soon:#d97706;--warn:#ea580c;--bad:#dc2626;--lap:#6b7280;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--c:#1f2227;--t:#e6e8eb;--m:#8d95a1;--b:#323740;--p:#60a5fa;--ok:#4ade80;--soon:#fbbf24;--warn:#fb923c;--bad:#f87171;--lap:#9ca3af;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.w{max-width:1300px;margin:0 auto;padding:14px}h1{font-size:20px;margin:4px 0 10px}
+.st,.tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:16px;padding:3px 11px;cursor:pointer;font:inherit}.chip b{margin-left:4px}.chip.on{border-color:var(--p);color:var(--p)}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:8px;padding:5px 9px}
+input,select,textarea{min-width:0}.tb input{flex:1;min-width:130px}button{cursor:pointer}button.p{background:var(--p);border-color:var(--p);color:#fff}button.d{color:var(--bad)}
+button.s{padding:1px 8px;font-size:12px}
+.tw{overflow-x:auto;background:var(--c);border:1px solid var(--b);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px}
+th{position:sticky;top:0;text-align:left;font-size:12px;color:var(--m);padding:8px 10px;border-bottom:1px solid var(--b);background:var(--c);white-space:nowrap}
+th button{font-size:12px;padding:0 7px}
+td{padding:9px 10px;border-bottom:1px solid var(--b);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{position:sticky;left:0;background:var(--c);z-index:2;min-width:120px;box-shadow:1px 0 0 var(--b)}
+.nm{font-weight:600;font-size:15px}.mut{color:var(--m);font-size:12px}
+.tag{font-size:12px;padding:0 7px;border-radius:9px;border:1px solid var(--b);white-space:nowrap;display:inline-block;margin:1px 2px 1px 0}
+.tag.ok{color:var(--ok)}.tag.soon{color:var(--soon)}.tag.warn{color:var(--warn);font-weight:600}.tag.bad{color:#fff;background:var(--bad);border-color:var(--bad);font-weight:600}.tag.lap{color:var(--lap)}.tag.bl{color:var(--p)}
+.ch{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:6px;border:1px solid var(--c1);background:color-mix(in srgb,var(--c1) 16%,transparent);font-size:12px;white-space:nowrap}
+.ch b{color:var(--c1)}
+.lm{display:inline-block;font-weight:600;margin-right:8px;color:var(--c1)}
+td.rc{min-width:260px}.ch[data-a]{cursor:pointer}.gr{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:4px}.gr input,.gr select{padding:1px 5px;font-size:12px}td .f{margin-bottom:4px;font-size:13px}td .f span{color:var(--m);font-size:12px;margin-right:4px}
+.ac button{margin:1px 2px 1px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px;z-index:20}
+.ov.on{display:flex}.md{background:var(--c);border-radius:12px;padding:16px;width:100%;max-width:560px}.md h2{margin:0 0 10px;font-size:17px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g label{display:block;font-size:12px;color:var(--m)}.g input,.g select,.g textarea{width:100%}.g .f{grid-column:1/-1}
+.ban{background:rgba(59,130,246,.12);color:var(--p);border-radius:8px;padding:6px 10px;margin:8px 0;display:none}
+.empty{text-align:center;color:var(--m);padding:40px 0}
+#ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:7px 16px;border-radius:18px;display:none;z-index:30}
+</style></head><body><div class="w">
+<h1>⚓ 舰长管理台 <span class="mut">在舰优先 · 累计时长从长到短</span></h1>
+<div class="st" id="st"></div><div id="up" class="mut" style="margin-bottom:8px"></div>
+<div class="tb"><input id="q" placeholder="搜索 ID / UID / 微信 / 备注…">
+<select id="so"><option value="def">默认：在舰优先，累计时长长→短</option><option value="exp">按到期时间（最紧急在前）</option><option value="first">按首次上舰</option><option value="name">按名称</option></select>
+<button class="p" id="add">＋ 新增/续舰</button><button id="sm">批量删除</button><button id="bk">导入/导出</button></div>
+<div class="tb" id="sb" style="display:none"></div>
+<div class="tw" id="ls"></div></div>
+
+<div class="ov" id="ov"><div class="md"><h2 id="ft">新增舰长</h2>
+<div class="f"><label class="mut">📋 一键粘贴（可多行，每行一位）：如 “小明 uid:12345678 总督 2026-05-20 3个月”</label>
+<textarea id="ps" rows="3" style="width:100%" placeholder="把 ID、UID、舰长等级、上舰时间粘贴到这里，自动识别"></textarea></div>
+<div class="ban" id="ban"></div>
+<div class="g" style="margin-top:8px">
+<div><label>B站ID</label><input id="n"></div><div><label>B站UID</label><input id="u" inputmode="numeric"></div>
+<div class="rf"><label>等级</label><select id="lv"><option>舰长</option><option>提督</option><option>总督</option></select></div>
+<div class="rf"><label>上舰时间</label><input id="dt" type="date"></div>
+<div class="rf"><label>购买月数（每月30天）</label><input id="mo" type="number" min="1" value="1"></div><div class="rf"><label>上舰具体时间（选填）</label><input id="tm" type="time"></div>
+<div class="rf"><label>本次舰礼</label><select id="gn"><option value="">待确认</option><option value="wait">需要·待收</option><option value="got">已收到</option><option value="none">不需要</option></select></div>
+<div><label>微信号</label><input id="wx"></div><div><label>生日</label><input id="bd" placeholder="MM-DD 或 YYYY-MM-DD"></div>
+<div><label>爱好</label><input id="hb"></div><div><label>备注</label><input id="rm"></div>
+<div class="f"><label>收件地址</label><input id="ad"></div>
+<div><label><input type="checkbox" id="ca" style="width:auto"> 已添加我的工作QQ/微信</label></div>
+<div><label><input type="checkbox" id="cg" style="width:auto"> 已进舰长群</label></div>
+<div class="f" id="rl"></div></div>
+<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button id="cx">取消</button><button class="p" id="sv">保存</button></div></div></div>
+
+<div class="ov" id="or"><div class="md"><h2>修正上舰记录</h2><div class="g">
+<div><label>等级</label><select id="rlv"><option>舰长</option><option>提督</option><option>总督</option></select></div>
+<div><label>上舰时间</label><input id="rdt" type="date"></div>
+<div><label>月数（每月30天）</label><input id="rmo" type="number" min="1"></div>
+<div><label>本次舰礼</label><select id="rg"><option value="">待确认</option><option value="wait">需要·待收</option><option value="got">已收到</option><option value="none">不需要</option></select></div>
+<div><label>上舰具体时间（选填）</label><input id="rtm" type="time"></div><div><label>舰礼收到日期</label><input id="rgd" type="date"></div>
+<div><label>舰礼备注 / 快递单号</label><input id="rgn"></div></div>
+<div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between"><button class="d" id="rd">删除此记录</button><span><button id="rx">取消</button> <button class="p" id="rs">保存</button></span></div></div></div>
+<div class="ov" id="ob"><div class="md"><h2>导入 / 导出</h2>
+<b>导出</b><div class="tb" style="margin-top:6px"><button class="p" id="ex">导出 Excel（.xlsx）</button><button id="ej">导出完整备份（.json）</button></div>
+<p class="mut">Excel 含“舰长”和“上舰记录”两张表，可在 Excel 里编辑后再导入；JSON 为完整备份。</p>
+<b>导入</b><div class="tb" style="margin-top:6px"><input type="file" id="fi" accept=".xlsx,.xls,.csv,.json"><select id="im"><option value="m">合并到现有数据</option><option value="o">覆盖现有数据</option></select></div>
+<p class="mut">支持 .xlsx / .csv / .json。合并按 UID（没有则按ID）匹配老舰长，同日期同等级的上舰记录不会重复，会用文件内容更新。Excel 日期请用 YYYY-MM-DD。表头：ID、UID、微信号、生日、爱好、收件地址、备注、已加工作号、已进群；上舰记录表：ID、UID、等级、上舰日期、月数、舰礼、舰礼收到日期、舰礼备注。</p>
+<details><summary class="mut">文本备份（无法下载时使用）</summary><textarea id="bt" rows="6" style="width:100%"></textarea><div class="tb" style="margin-top:6px"><button id="bc">复制</button><button class="d" id="br">用文本覆盖恢复</button></div></details>
+<div style="text-align:right;margin-top:8px"><button id="bx">关闭</button></div></div></div>
+<div class="ov" id="oc"><div class="md" style="max-width:380px"><p id="cm"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cn">取消</button><button id="cy" style="color:#fff;background:var(--bad);border-color:var(--bad)">确定</button></div></div></div>
+<div id="ts"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const K='guardTracker.v1',TH=90,$=s=>document.querySelector(s);
+const LC={舰长:'#3fa9f5',提督:'#a855f7',总督:'#ef4444'};
+let S={caps:[]};try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const DAY=864e5,n0=new Date(),TODAY=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate());
+const P=s=>{const m=/(\d{4})\D(\d{1,2})\D(\d{1,2})/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3]):NaN};
+const F=t=>{const d=new Date(t);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')};
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dur=d=>d%30?Math.floor(d/30)+'个月'+d%30+'天':d/30+'个月';
+let SM=false,SEL=new Set(),VIS=[],FL='all',SP=false,SG=false,OP=new Set(),OG=new Set(),ED=null,MATCH=null;
+const tmv=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||'');return m?(+m[1]*60+ +m[2])*6e4:0};
+function calc(c){const rs=[...c.recs].sort((a,b)=>P(a.date)-P(b.date));let cur=0,tot=0,seg=0,ss=0;const lm={};
+ for(const r of rs){const s=P(r.date)+tmv(r.tm),m=r.months||1;tot+=30*m;lm[r.level]=(lm[r.level]||0)+m;if(cur&&s<=cur)cur+=30*m*DAY;else{cur=s+30*m*DAY;seg++;ss=s}}
+ return{rs,exp:cur,tot,seg,lm,cs:Math.round((cur-ss)/DAY),tod:ss%DAY,left:Math.floor((cur-TODAY)/DAY),first:rs[0]?.date||'',lvl:rs.length?rs[rs.length-1].level:'舰长'}}
+const xt=x=>F(x.exp)+' 周'+'日一二三四五六'[new Date(x.exp).getUTCDay()]+(x.tod?' '+String(Math.floor(x.tod/36e5)).padStart(2,'0')+':'+String(Math.round(x.tod%36e5/6e4)).padStart(2,'0'):'');
+function stat(x){if(x.left>=0)return x.left<=7?{k:'soon',t:'⏳ '+x.left+'天后到期'}:{k:'ok',t:'在舰中 剩'+x.left+'天'};
+ const g=-x.left;return g>=TH?{k:'bad',t:'🚨 断舰'+g+'天·需提示续舰'}:g>=60?{k:'warn',t:'⚠ 断舰'+g+'天·将满3个月'}:{k:'lap',t:'已断舰'+g+'天'}}
+function bday(c){const m=/(\d{1,2})[-/.月](\d{1,2})日?\s*$/.exec(c.bd||'');if(!m)return null;let t=Date.UTC(n0.getFullYear(),m[1]-1,+m[2]);if(t<TODAY)t=Date.UTC(n0.getFullYear()+1,m[1]-1,+m[2]);return Math.round((t-TODAY)/DAY)}
+const GL={'':'待确认',wait:'需要·待收',got:'已收到',none:'不需要'},gm={got:' 🎁✓',wait:' 🎁⏳'};
+S.caps.forEach(c=>{const rs=[...c.recs].sort((a,b)=>P(a.date)-P(b.date));rs.forEach((r,i)=>{r.id=r.id||'r'+Math.random().toString(36).slice(2,9);
+ if(!c.mig&&r.g===undefined){const n=c.gcnt||0;r.g=c.gneed=='no'?'none':c.gneed=='yes'?(i<n?'got':'wait'):'';if(r.g=='got'&&i==n-1){r.gd=c.gdate||'';r.gn=c.gnote||''}}});c.mig=1});save();
+const gsum=rs=>{const n=k=>rs.filter(r=>(r.g||'')==k).length,g=n('got'),w=n('wait');return '🎁 '+(g||w?(g?'已收'+g+'次':'')+(g&&w?' · ':'')+(w?'待收'+w+'次':''):n('none')==rs.length?'不需要':'待确认')};
+function list(){const q=$('#q').value.trim().toLowerCase();
+ let a=S.caps.map(c=>{const x=calc(c);return{c,x,s:stat(x),b:bday(c)}});
+ const W={all:()=>1,act:o=>o.x.left>=0,soon:o=>o.s.k=='soon',lap:o=>o.x.left<0,bad:o=>o.s.k=='bad'||o.s.k=='warn',nog:o=>o.c.added&&!o.c.group,gf:o=>o.c.recs.some(r=>r.g=='wait'),bd:o=>o.b!==null&&o.b<=30};
+ const L=[['all','全部'],['act','在舰'],['soon','7天内到期'],['lap','已断舰'],['bad','需提示续舰'],['nog','加了未进群'],['gf','舰礼待收'],['bd','30天内生日']];
+ $('#st').innerHTML=L.map(([k,t])=>`<button class="chip ${FL==k?'on':''}" data-a="fl" data-i="${k}">${t}<b>${a.filter(W[k]).length}</b></button>`).join('');
+ {const u=a.filter(o=>o.x.left>=0&&o.x.left<=30).sort((p,q)=>p.x.exp-q.x.exp).slice(0,10);$('#up').innerHTML=u.length?'⏳ <b>30天内到期</b>：'+u.map(o=>`${E(o.c.name)} <b style="color:var(--soon)">${xt(o.x)}</b>（${o.x.left?o.x.left+'天后':'今天'}）`).join(' ｜ '):'30天内暂无即将到期的舰长'}
+ a=a.filter(W[FL]).filter(o=>!q||[o.c.name,o.c.uid,o.c.wx,o.c.rm,o.c.hb].join(' ').toLowerCase().includes(q));
+ const so=$('#so').value;a.sort({def:(p,q)=>((q.x.left>=0)-(p.x.left>=0))||q.x.tot-p.x.tot,exp:(p,q)=>p.x.exp-q.x.exp,first:(p,q)=>P(p.x.first)-P(q.x.first),name:(p,q)=>p.c.name.localeCompare(q.c.name,'zh')}[so]);
+ VIS=a.map(o=>o.c.id);upSB();$('#ls').innerHTML=a.length?`<table><thead><tr><th>舰长</th><th>状态 / 到期</th><th>累计在舰</th><th>上舰记录（等级·月数·日期）</th><th>个人信息 <button class="s" data-a="hp">${SP?'全部收起▾':'全部展开▸'}</button></th><th>舰礼 <button class="s" data-a="hg">${SG?'全部收起▾':'全部展开▸'}</button></th><th>操作</th></tr></thead><tbody>${a.map(row).join('')}</tbody></table>`:'<div class="empty">暂无记录，点“新增/续舰”，粘贴即可自动填写</div>'}
+function row({c,x,s,b}){const id=c.id,lc=LC[x.lvl];
+ const fg=c.group?'<span class="tag ok">已进群</span>':c.added?'<span class="tag bl">加了·未进群</span>':'<span class="tag lap">未加好友</span>';
+ const bt=b!==null&&b<=7?`<span class="tag soon">🎂${b?b+'天后':'今天'}</span>`:'';
+ const rem=c.rem&&P(c.rem)>x.exp?`<span class="tag lap">已提醒 ${c.rem}</span>`:'';
+ const lm=['总督','提督','舰长'].filter(l=>x.lm[l]).map(l=>`<span class="lm" style="--c1:${LC[l]}">${l}${x.lm[l]}月</span>`).join('');
+ const f=(l,v)=>`<div class="f"><span>${l}</span>${E(v)||'—'}</div>`;
+ const pi=SP||OP.has(id)?`${f('UID',c.uid)}${f('微信',c.wx)}${f('生日',c.bd)}${f('爱好',c.hb)}${f('地址',c.ad)}${f('备注',c.rm)}<button class="s" data-a="ca" data-i="${id}">复制地址</button> <button class="s" data-a="tp" data-i="${id}">收起</button>`:`<button class="s" data-a="tp" data-i="${id}">展开 ▸</button>`;
+ const go=v=>Object.keys(GL).map(k=>`<option value="${k}" ${v==k?'selected':''}>${GL[k]}</option>`).join('');
+ const gi=SG||OG.has(id)?x.rs.map(r=>`<div class="gr"><span class="ch" style="--c1:${LC[r.level]}"><b>${r.level}</b> ${r.months||1}个月 · ${r.date}</span><select data-g="g" data-i="${id}" data-r="${r.id}">${go(r.g||'')}</select><input type="date" data-g="gd" data-i="${id}" data-r="${r.id}" value="${E(r.gd)}" title="收到日期" style="width:130px"><input data-g="gn" data-i="${id}" data-r="${r.id}" placeholder="备注/单号" value="${E(r.gn)}" style="width:120px"></div>`).join('')+`<button class="s" data-a="og" data-i="${id}">收起</button>`:`<button class="s" data-a="og" data-i="${id}">${gsum(x.rs)} ▸</button>`;
+ return `<tr><td><div class="nm" style="color:${lc}">${SM?`<input type="checkbox" data-a="sel" data-i="${id}" ${SEL.has(id)?'checked':''} style="margin-right:6px">`:''}${E(c.name)}</div>${fg}${bt}${rem}</td>
+ <td><span class="tag ${s.k}">${s.t}</span><div class="mut">到期：<b>${xt(x)}</b></div><div class="mut">当前连续 ${dur(x.cs)}</div></td>
+ <td><b>${dur(x.tot)}</b><div class="mut">共${x.rs.length}次，断续${x.seg}段</div><div>${lm}</div></td>
+ <td class="rc">${x.rs.map(r=>`<span class="ch" data-a="er" data-i="${id}" data-r="${r.id}" title="点击修正此条" style="--c1:${LC[r.level]}"><b>${r.level}</b> ${r.months||1}个月 · ${r.date}${r.tm?' '+r.tm:''}${gm[r.g]||''}</span>`).join('')}</td>
+ <td>${pi}</td><td>${gi}</td>
+ <td class="ac"><button class="p s" data-a="rn" data-i="${id}">续舰</button><button class="s" data-a="ed" data-i="${id}">编辑</button><button class="s" data-a="cm" data-i="${id}">提醒话术</button><button class="s" data-a="mr" data-i="${id}">已提醒</button><button class="s d" data-a="dl" data-i="${id}">删除</button></td></tr>`}
+function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',1800)}
+function copy(t){const done=()=>toast('已复制');try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+ function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('复制失败，请手动复制')}a.remove()}}
+const find=(u,n)=>S.caps.find(c=>u&&c.uid==u)||S.caps.find(c=>n&&c.name==n);
+function parse(t){return t.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const o={};let m=/(总督|提督|舰长)/.exec(l);if(m)o.level=m[1];
+ m=/(\d{4}\D\d{1,2}\D\d{1,2})/.exec(l);if(m){o.date=F(P(m[1]));l=l.replace(m[0],' ')}
+ m=/(\d+)\s*个?月/.exec(l);if(m){o.months=+m[1];l=l.replace(m[0],' ')}
+ m=/uid\D{0,3}(\d{3,})/i.exec(l)||/(?<!\d)(\d{5,})(?!\d)/.exec(l);if(m){o.uid=m[1];l=l.replace(m[0],' ')}
+ l=l.replace(/总督|提督|舰长|投喂|上舰|\b(uid|id)\b|用户名|昵称|[:：,，|;；]/gi,' ');const w=l.trim().split(/\s+/).filter(Boolean);if(w[0])o.name=w[0];return o})}
+const V=(i,v)=>{if(v!==undefined&&v!=='')$(i).value=v};
+const FM=[['#n','name'],['#u','uid'],['#wx','wx'],['#bd','bd'],['#hb','hb'],['#ad','ad'],['#rm','rm']];
+function fill(c,onlyEmpty){for(const[i,k]of FM)if(!onlyEmpty||!$(i).value)$(i).value=c?c[k]||'':'';$('#ca').checked=!!c?.added;$('#cg').checked=!!c?.group;$('#gn').value=''}
+function rl(c){$('#rl').innerHTML=ED.mode=='edit'?'<label class="mut">上舰记录</label>'+calc(c).rs.map(r=>`<div><span class="ch" style="--c1:${LC[r.level]}"><b>${r.level}</b> ${r.months||1}个月 · ${r.date}</span> <button class="s" data-a="er" data-i="${c.id}" data-r="${r.id}">修正</button></div>`).join(''):''}
+function openF(mode,c){ED={mode,id:c?.id};MATCH=c?.id||null;$('#ft').textContent=mode=='edit'?'编辑资料：'+c.name:mode=='renew'?'续舰：'+c.name:'新增舰长 / 续舰';
+ document.querySelectorAll('.rf').forEach(e=>e.style.display=mode=='edit'?'none':'');fill(c);$('#ps').value='';$('#dt').value=F(TODAY);$('#mo').value=1;$('#tm').value='';$('#lv').value=c?calc(c).lvl:'舰长';$('#ban').style.display='none';rl(c);$('#ov').classList.add('on')}
+function chk(){if(ED.mode=='edit')return;const c=find($('#u').value.trim(),$('#n').value.trim()),b=$('#ban');
+ if(c&&c.id!=MATCH){MATCH=c.id;fill(c,true);$('#lv').value=calc(c).lvl}
+ if(c){const x=calc(c);b.style.display='block';b.textContent=`老舰长：${c.name}，累计 ${dur(x.tot)}，上次到期 ${F(x.exp)}。资料已自动带出，只新增一条上舰记录。`}else{MATCH=null;b.style.display='none'}}
+function addRec(c,o){const d=o.date||F(TODAY);const l=o.level||'舰长';if(!c.recs.some(r=>r.date==d&&r.level==l))c.recs.push({id:'r'+Math.random().toString(36).slice(2,9),date:d,level:l,months:o.months||1,g:o.g||'',tm:o.tm||''})}
+$('#ps').oninput=e=>{const a=parse(e.target.value);if(!a.length)return;const o=a[0];V('#n',o.name);V('#u',o.uid);V('#lv',o.level);V('#dt',o.date);V('#mo',o.months);chk();if(a.length>1)toast('识别到'+a.length+'行，保存时将批量导入')};
+$('#n').oninput=$('#u').oninput=chk;
+$('#sv').onclick=()=>{const a=parse($('#ps').value);
+ if(ED.mode!='edit'&&a.length>1){let k=0;for(const o of a){if(!o.name&&!o.uid)continue;let c=find(o.uid,o.name);if(!c){c={id:'c'+Date.now()+k++,name:o.name||'UID'+o.uid,uid:o.uid||'',recs:[]};S.caps.push(c)}else if(o.uid&&!c.uid)c.uid=o.uid;addRec(c,o)}save();$('#ov').classList.remove('on');list();toast('已批量导入');return}
+ const name=$('#n').value.trim(),uid=$('#u').value.trim();if(!name&&!uid)return toast('请填写ID或UID');
+ let c=ED.mode=='edit'?S.caps.find(z=>z.id==ED.id):find(uid,name);if(!c){c={id:'c'+Date.now(),recs:[]};S.caps.push(c)}
+ Object.assign(c,{name:name||c.name||'UID'+uid,uid,wx:$('#wx').value.trim(),bd:$('#bd').value.trim(),hb:$('#hb').value.trim(),ad:$('#ad').value.trim(),rm:$('#rm').value.trim(),added:$('#ca').checked,group:$('#cg').checked});
+ if(ED.mode!='edit')addRec(c,{date:$('#dt').value,level:$('#lv').value,months:+$('#mo').value,g:$('#gn').value,tm:$('#tm').value});
+ save();$('#ov').classList.remove('on');list();toast('已保存')};
+$('#cx').onclick=()=>$('#ov').classList.remove('on');$('#add').onclick=()=>openF('new');
+$('#bk').onclick=()=>{$('#bt').value=JSON.stringify(S);$('#ob').classList.add('on')};
+$('#bx').onclick=()=>$('#ob').classList.remove('on');$('#bc').onclick=()=>copy($('#bt').value);
+$('#br').onclick=()=>{try{const d=JSON.parse($('#bt').value);if(!Array.isArray(d.caps))throw 0;S=d;save();list();$('#ob').classList.remove('on');toast('已恢复')}catch(e){toast('文本格式不正确')}};
+$('#q').oninput=list;$('#so').onchange=list;
+const tgl=(s,i)=>s.has(i)?s.delete(i):s.add(i);
+document.addEventListener('change',e=>{const g=e.target.dataset.g;if(!g)return;const c=S.caps.find(z=>z.id==e.target.dataset.i),r=c.recs.find(z=>z.id==e.target.dataset.r);r[g]=e.target.value;if(g=='g'&&r.g=='got'&&!r.gd)r.gd=F(TODAY);save();list()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.i,c=S.caps.find(z=>z.id==id);
+ if(a=='fl')FL=id;else if(a=='tp')tgl(OP,id);else if(a=='og')tgl(OG,id);
+ else if(a=='hp'){SP=!SP;OP.clear()}else if(a=='hg'){SG=!SG;OG.clear()}
+ else if(a=='er')return openR(c,b.dataset.r);
+ else if(a=='rn')return openF('renew',c);else if(a=='ed')return openF('edit',c);
+ else if(a=='mr'){c.rem=F(TODAY);save();toast('已记录今天已提醒')}
+ else if(a=='ca')return copy(c.ad||'');
+ else if(a=='cm'){const x=calc(c);return copy(`${c.name} 你好～你的${x.lvl}已到期${Math.max(0,-x.left)}天啦。按群规，连续3个月未在舰需确认是否续舰，否则会考虑移出舰长群，请问是否续舰呢？`)}
+ else if(a=='dl'){ask('确定删除 '+c.name+' 的全部资料？此操作不可恢复。',()=>{S.caps=S.caps.filter(z=>z.id!=id);save();list();toast('已删除')});return}
+ else if(a=='sel'){SEL.has(id)?SEL.delete(id):SEL.add(id)}else if(a=='sa')VIS.forEach(i=>SEL.add(i));else if(a=='sn')SEL.clear();else if(a=='sx'){SM=false;SEL.clear()}
+ else if(a=='sd'){if(!SEL.size)return toast('请先勾选要删除的人');ask('确定删除所选 '+SEL.size+' 人的全部资料？此操作不可恢复。',()=>{S.caps=S.caps.filter(z=>!SEL.has(z.id));SEL.clear();SM=false;save();list();toast('已批量删除')});return}
+ list()});
+let RE=null;const inEd=()=>ED&&ED.mode=='edit'&&$('#ov').classList.contains('on');
+function openR(c,rid){const r=c.recs.find(z=>z.id==rid);RE={c,r};$('#rlv').value=r.level;$('#rdt').value=r.date;$('#rmo').value=r.months||1;$('#rtm').value=r.tm||'';$('#rg').value=r.g||'';$('#rgd').value=r.gd||'';$('#rgn').value=r.gn||'';$('#or').classList.add('on')}
+$('#rx').onclick=()=>$('#or').classList.remove('on');
+$('#rs').onclick=()=>{const{c,r}=RE,d=$('#rdt').value,l=$('#rlv').value;if(!d)return toast('请填写上舰时间');if(c.recs.some(z=>z!==r&&z.date==d&&z.level==l))return toast('已有相同日期和等级的记录');
+ Object.assign(r,{level:l,date:d,months:Math.max(1,+$('#rmo').value||1),tm:$('#rtm').value,g:$('#rg').value,gd:$('#rgd').value,gn:$('#rgn').value});if(r.g=='got'&&!r.gd)r.gd=F(TODAY);save();$('#or').classList.remove('on');if(inEd())rl(c);list();toast('已修正')};
+$('#rd').onclick=()=>{const{c,r}=RE;if(c.recs.length<2)return toast('这是唯一一条记录，不能删除；要删整个人请用“删除”');ask('删除这条上舰记录？',()=>{c.recs=c.recs.filter(z=>z!==r);save();$('#or').classList.remove('on');if(inEd())rl(c);list();toast('已删除')})};
+let CF=null;function ask(m,fn){CF=fn;$('#cm').textContent=m;$('#oc').classList.add('on')}
+$('#cn').onclick=()=>{CF=null;$('#oc').classList.remove('on')};$('#cy').onclick=()=>{const f=CF;CF=null;$('#oc').classList.remove('on');f&&f()};
+function upSB(){const b=$('#sb');b.style.display=SM?'flex':'none';if(SM)b.innerHTML=`<span class="mut" style="align-self:center">已选 ${SEL.size} 人</span><button data-a="sa">全选当前列表</button><button data-a="sn">取消全选</button><button class="d" data-a="sd">删除所选</button><button data-a="sx">退出批量</button>`}
+$('#sm').onclick=()=>{SM=!SM;SEL.clear();list()};
+const dstr=()=>F(TODAY).replace(/-/g,'');
+async function dl(n,d){try{const m=window.claude?await window.claude.use('downloads'):null;if(!m){const a=document.createElement('a');a.href=URL.createObjectURL(d instanceof Blob?d:new Blob([d]));a.download=n;document.body.appendChild(a);a.click();a.remove();return toast('已导出')}await m.save({filename:n,data:d});toast('已导出')}catch(e){if(!e||e.code!='declined')toast('导出失败：'+((e&&(e.message||e.code))||''))}}
+$('#ex').onclick=()=>{if(typeof XLSX=='undefined')return toast('Excel组件未加载，请改用JSON备份');const A=[],B=[];
+ S.caps.map(c=>({c,x:calc(c)})).sort((p,q)=>((q.x.left>=0)-(p.x.left>=0))||q.x.tot-p.x.tot).forEach(({c,x})=>{A.push({ID:c.name,UID:c.uid||'',微信号:c.wx||'',生日:c.bd||'',爱好:c.hb||'',收件地址:c.ad||'',备注:c.rm||'',已加工作号:c.added?'是':'否',已进群:c.group?'是':'否',当前状态:stat(x).t,累计在舰:dur(x.tot),到期日:F(x.exp)});
+  x.rs.forEach(r=>B.push({ID:c.name,UID:c.uid||'',等级:r.level,上舰日期:r.date,上舰时间:r.tm||'',月数:r.months||1,舰礼:GL[r.g||''],舰礼收到日期:r.gd||'',舰礼备注:r.gn||''}))});
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(A),'舰长');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(B),'上舰记录');
+ dl('舰长名单_'+dstr()+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]))};
+$('#ej').onclick=()=>dl('舰长备份_'+dstr()+'.json',JSON.stringify(S,null,1));
+const rid=()=>Math.random().toString(36).slice(2,9),GR=Object.fromEntries(Object.entries(GL).map(([k,v])=>[v,k]));
+const nd=v=>{v=String(v??'').trim();const t=P(v);return isNaN(t)?v:F(t)};
+function rowsIn(rows){rows.forEach(o=>{const g=k=>String(o[k]??'').trim(),name=g('ID')||g('B站ID')||g('名称'),uid=g('UID')||g('uid');if(!name&&!uid)return;
+ let c=find(uid,name);if(!c){c={id:'c'+Date.now()+rid(),name:name||'UID'+uid,uid,recs:[]};S.caps.push(c)}
+ for(const[h,k]of[['微信号','wx'],['生日','bd'],['爱好','hb'],['收件地址','ad'],['备注','rm']])if(g(h)&&!c[k])c[k]=g(h);
+ if(uid&&!c.uid)c.uid=uid;if(g('已加工作号'))c.added=g('已加工作号')=='是';if(g('已进群'))c.group=g('已进群')=='是';
+ const d=nd(o['上舰日期']),lv=['舰长','提督','总督'].find(z=>g('等级').includes(z));
+ if(d&&lv&&!isNaN(P(d))){const x={months:+g('月数')||1,tm:/^\d{1,2}:\d{2}/.test(g('上舰时间'))?g('上舰时间'):'',g:GR[g('舰礼')]||'',gd:nd(o['舰礼收到日期']),gn:g('舰礼备注')},ex=c.recs.find(r=>r.date==d&&r.level==lv);ex?Object.assign(ex,x):c.recs.push({id:'r'+rid(),date:d,level:lv,...x})}})}
+function mergeJ(d){d.caps.forEach(o=>{o.recs=(o.recs||[]).filter(r=>r.date&&r.level);let c=find(o.uid,o.name);if(!c){S.caps.push({...o,id:'c'+Date.now()+rid(),recs:[]});c=S.caps[S.caps.length-1]}
+ for(const k of['uid','wx','bd','hb','ad','rm'])if(o[k]&&!c[k])c[k]=o[k];if(o.added)c.added=true;if(o.group)c.group=true;
+ o.recs.forEach(r=>{const ex=c.recs.find(z=>z.date==r.date&&z.level==r.level);ex?Object.assign(ex,{months:r.months,g:r.g,gd:r.gd,gn:r.gn}):c.recs.push({...r,id:'r'+rid()})})})}
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const isJ=/\.json$/i.test(f.name),rd=new FileReader();
+ const run=fn=>{const go=()=>{try{fn();S.caps=S.caps.filter(c=>c.recs&&c.recs.length);S.caps.forEach(c=>c.mig=1);save();list();$('#ob').classList.remove('on');toast('导入完成，现有 '+S.caps.length+' 人')}catch(err){toast('文件格式无法识别')}};
+  if($('#im').value=='o')ask('导入方式为“覆盖”：会先清空现有全部数据，确定吗？',()=>{S.caps=[];go()});else go()};
+ rd.onload=()=>{try{if(isJ){const d=JSON.parse(rd.result);if(!Array.isArray(d.caps))throw 0;run(()=>mergeJ(d))}
+  else{if(typeof XLSX=='undefined')return toast('Excel组件未加载，请改用JSON');const wb=XLSX.read(rd.result,{type:'array'});run(()=>wb.SheetNames.forEach(n=>rowsIn(XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:'',raw:false}))))}}catch(err){toast('文件格式无法识别')}e.target.value=''};
+ isJ?rd.readAsText(f):rd.readAsArrayBuffer(f)};
+list();
+</script></body></html>
