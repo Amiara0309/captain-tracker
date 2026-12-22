@@ -36,18 +36,40 @@ td.rc{min-width:260px}.ch[data-a]{cursor:pointer}.gr{display:flex;flex-wrap:wrap
 #ts{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:7px 16px;border-radius:18px;display:none;z-index:30}
 .mt{min-width:0;width:auto;border-collapse:separate;border-spacing:2px 3px}.mt th,.mt td{padding:0;border:0;text-align:center;font-size:11px;box-shadow:none}.mt th{color:var(--m);font-weight:400}.mt th.y{border-bottom:1px solid var(--b);color:var(--t);font-weight:600;font-size:12px}.mt td.n{padding:2px 10px;white-space:nowrap;text-align:left;font-size:13px;box-shadow:1px 0 0 var(--b)}.mt th:first-child{box-shadow:1px 0 0 var(--b)}
 .cz{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;border:1px solid var(--b);font-style:normal;font-size:10px;color:#fff;font-weight:700}.cz.on{background:var(--c1);border-color:var(--c1)}.cz.ft{background:color-mix(in srgb,var(--c1) 28%,transparent);border-color:color-mix(in srgb,var(--c1) 45%,transparent)}.cz.now{box-shadow:0 0 0 2px var(--p)}.lgd{display:inline-flex;align-items:center;gap:3px;margin-right:8px;vertical-align:middle}
-</style></head><body><div class="w">
-<h1>⚓ 舰长管理台 <span class="mut">在舰优先 · 累计时长从长到短</span></h1>
-<div class="tb"><button class="chip on" id="t1">⚓ 舰长名单</button><button class="chip" id="t2">🏰 浪漫城堡 <b id="tc"></b></button><button class="chip" id="t3">📅 在舰月历</button></div>
+.w{max-width:1100px;padding:20px 16px}header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}header h1{margin:0 auto 0 0}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--b);margin-bottom:16px;overflow-x:auto}nav .chip{border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:9px 14px;color:var(--m);white-space:nowrap}nav .chip.on{color:var(--p);border-bottom-color:var(--p);font-weight:600}
+.st{gap:8px}.tb{gap:8px;margin-bottom:12px}#up{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:8px 14px}
+.tw{border-radius:12px;margin-bottom:12px}td,th{padding:12px 14px}table{min-width:640px}.main tbody tr{cursor:pointer}.main tbody tr:hover td{background:color-mix(in srgb,var(--p) 7%,var(--c))}
+.tag{border:0;background:color-mix(in srgb,currentColor 12%,transparent)}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--c);box-shadow:-8px 0 28px rgba(0,0,0,.25);padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(30px + env(safe-area-inset-bottom,0px));overflow:auto;z-index:15;display:none}#dr.on{display:block}
+#dr h3{font-size:13px;margin:16px 0 8px;border-top:1px solid var(--b);padding-top:12px}textarea.ad{width:100%;min-width:220px;display:block;margin-bottom:6px}.dh{display:flex;justify-content:space-between;align-items:center;font-size:18px}
+:root{--bg:#eef2f7;--c:#fff;--t:#14213d;--m:#66748c;--b:#dde4ee;--p:#2563a8}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--c:#17223a;--t:#e8eef8;--m:#93a3bf;--b:#2a3855;--p:#6fb1f2}}
+:root[data-theme="dark"]{--bg:#0e1626;--c:#17223a;--t:#e8eef8;--m:#93a3bf;--b:#2a3855;--p:#6fb1f2;color-scheme:dark}
+header{background:linear-gradient(115deg,#14213d,#1f4e85);color:#fff;border-radius:18px;padding:22px 22px 30px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:radial-gradient(14px 12px at 14px 14px,var(--bg) 98%,transparent) 0 0/28px 12px}
+header h1{font-family:"ZCOOL XiaoWei","Songti SC",serif;font-size:28px;font-weight:400;letter-spacing:2px}
+header button{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}header button.p{background:#f0b95a;border-color:#f0b95a;color:#14213d;font-weight:600}
+button,input,select,textarea{border-radius:10px}button:focus-visible,input:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+.st .chip{display:flex;flex-direction:column-reverse;align-items:flex-start;border-radius:12px;padding:8px 14px;min-width:92px;font-size:12px;color:var(--m)}.st .chip b{margin:0;font-size:20px;color:var(--t)}.st .chip.on{box-shadow:inset 0 -3px 0 var(--p)}
+th{font-weight:500}.who{display:flex;gap:10px;align-items:center}.av{flex:none;width:36px;height:36px;border-radius:50%;border:3px solid var(--c1);background:color-mix(in srgb,var(--c1) 15%,var(--c));display:grid;place-items:center;font-style:normal;font-weight:700}
+.cp{cursor:copy;border-bottom:1px dashed var(--m);word-break:break-all}.cp:hover{color:var(--p)}.kv{display:grid;grid-template-columns:64px 1fr;gap:6px;margin-bottom:8px}.kv>span{color:var(--m);font-size:12px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" media="print" onload="this.media='all'"></head><body><div class="w">
+<header><h1>⚓ 舰长管理台</h1><button class="p" id="add">＋ 新增 / 续舰</button><button id="bk">导入 / 导出</button></header>
+<nav><button class="chip on" id="t1">舰长名单</button><button class="chip" id="t3">月度在舰</button><button class="chip" id="t4">舰礼</button><button class="chip" id="t5">收件地址</button><button class="chip" id="t2">浪漫城堡 <b id="tc"></b></button></nav>
 <div id="gv"><div class="st" id="st"></div><div id="up" class="mut" style="margin-bottom:8px"></div>
 <div class="tb"><input id="q" placeholder="搜索 ID / UID / 微信 / 备注…">
 <select id="so"><option value="def">默认：在舰优先，累计时长长→短</option><option value="exp">按到期时间（最紧急在前）</option><option value="first">按首次上舰</option><option value="name">按名称</option></select>
-<button class="p" id="add">＋ 新增/续舰</button><button id="sm">批量删除</button><button id="bk">导入/导出</button></div>
+<label class="mut" style="align-self:center"><input type="checkbox" id="pl"> 显示长期断舰者的到期预测</label><button id="sm">批量删除</button></div>
 <div class="tb" id="sb" style="display:none"></div>
 <div class="tw" id="ls"></div></div>
 <div id="cv" style="display:none"><div class="st" id="cstat"></div><div class="tb"><input id="cq" placeholder="搜索 开出者 / UID / 内容…"><button class="p" id="cadd">＋ 记录浪漫城堡</button></div><div class="tw" id="cl"></div></div>
-<div id="mv" style="display:none"><div class="tb"><select id="mr"><option value="0">显示全部月份</option><option value="12">最近12个月</option><option value="24">最近24个月</option><option value="36">最近36个月</option></select><span class="mut" id="lg" style="align-self:center"></span></div><div class="tw" id="mc"></div></div></div>
+<div id="fv" style="display:none"><div class="tb"><select id="gs"><option value="all">全部舰礼</option><option value="wait">待收</option><option value="tbd">待确认</option><option value="got">已收到</option><option value="none">不需要</option></select></div><div class="tw" id="gl"></div></div>
+<div id="av" style="display:none"><div class="tb"><select id="as"><option value="all">全部舰长</option><option value="in">仅在舰</option><option value="wait">仅舰礼待收</option><option value="todo">地址未填全</option></select><button id="acsv">导出发货表</button><button id="acp">复制当前列表全部地址</button></div><div class="tw" id="al"></div></div>
+<div id="mv" style="display:none"><div class="tb"><input type="month" id="mp"><button id="m0">本月</button><button id="m1">下月</button><button id="mcp">复制在舰名单</button></div><div id="mlist"></div><details style="margin-top:14px"><summary>查看月历格子图</summary><div class="tb"><select id="mr"><option value="0">显示全部月份</option><option value="12">最近12个月</option><option value="24">最近24个月</option><option value="36">最近36个月</option></select><span class="mut" id="lg" style="align-self:center"></span></div><div class="tw" id="mc"></div></details></div></div>
 
+<aside id="dr"></aside>
 <div class="ov" id="ov"><div class="md"><h2 id="ft">新增舰长</h2>
 <div class="f"><label class="mut">📋 一键粘贴（可多行，每行一位）：如 “小明 uid:12345678 总督 2026-05-20 3个月”</label>
 <textarea id="ps" rows="3" style="width:100%" placeholder="把 ID、UID、舰长等级、上舰时间粘贴到这里，自动识别"></textarea></div>
@@ -60,7 +82,9 @@ td.rc{min-width:260px}.ch[data-a]{cursor:pointer}.gr{display:flex;flex-wrap:wrap
 <div class="rf"><label>本次舰礼</label><select id="gn"><option value="">待确认</option><option value="wait">需要·待收</option><option value="got">已收到</option><option value="none">不需要</option></select></div>
 <div><label>微信号</label><input id="wx"></div><div><label>QQ号</label><input id="qq" inputmode="numeric"></div><div><label>邮箱</label><input id="ml" type="email"></div><div><label>生日</label><input id="bd" placeholder="MM-DD 或 YYYY-MM-DD"></div>
 <div><label>爱好</label><input id="hb"></div><div><label>备注</label><input id="rm"></div>
-<div class="f"><label>收件地址</label><input id="ad"></div>
+<div class="f"><label>详细地址（收件人、手机号在“收件地址”页修改）</label><input id="ad"></div>
+<div><label><input type="checkbox" id="au" style="width:auto"> 开了自动续费</label></div>
+<div><label><input type="checkbox" id="qg" style="width:auto"> 已进QQ群</label></div>
 <div><label><input type="checkbox" id="ca" style="width:auto"> 已添加我的工作QQ/微信</label></div>
 <div><label><input type="checkbox" id="cg" style="width:auto"> 已进舰长群</label></div>
 <div class="f" id="rl"></div></div>
@@ -75,10 +99,11 @@ td.rc{min-width:260px}.ch[data-a]{cursor:pointer}.gr{display:flex;flex-wrap:wrap
 <div><label>舰礼备注 / 快递单号</label><input id="rgn"></div></div>
 <div style="margin-top:12px;display:flex;gap:8px;justify-content:space-between"><button class="d" id="rd">删除此记录</button><span><button id="rx">取消</button> <button class="p" id="rs">保存</button></span></div></div></div>
 <div class="ov" id="ob"><div class="md"><h2>导入 / 导出</h2>
-<b>导出</b><div class="tb" style="margin-top:6px"><button class="p" id="ex">导出 Excel（.xlsx）</button><button id="ej">导出完整备份（.json）</button></div>
+<b>导出</b><div class="tb" style="margin-top:6px"><button class="p" id="ex">导出 Excel（.xlsx）</button><button id="ej">导出完整备份（.json）</button><button id="ec">CSV</button><button id="et">TXT</button><button id="em">Markdown</button></div>
 <p class="mut">Excel 含“舰长”和“上舰记录”两张表，可在 Excel 里编辑后再导入；JSON 为完整备份。</p>
-<b>导入</b><div class="tb" style="margin-top:6px"><input type="file" id="fi" accept=".xlsx,.xls,.csv,.json"><select id="im"><option value="m">合并到现有数据</option><option value="o">覆盖现有数据</option></select></div>
+<b>导入</b><div class="tb" style="margin-top:6px"><input type="file" id="fi" accept=".xlsx,.xls,.csv,.json,.txt,.md"><select id="im"><option value="m">合并到现有数据</option><option value="o">覆盖现有数据</option></select></div>
 <p class="mut">支持 .xlsx / .csv / .json。合并按 UID（没有则按ID）匹配老舰长，同日期同等级的上舰记录不会重复，会用文件内容更新。Excel 日期请用 YYYY-MM-DD。表头：ID、UID、微信号、生日、爱好、收件地址、备注、已加工作号、已进群；上舰记录表：ID、UID、等级、上舰日期、月数、舰礼、舰礼收到日期、舰礼备注。</p>
+<textarea id="tx" rows="3" style="width:100%" placeholder="或直接粘贴文字更新记录，每行一条：小明 12345678 舰长 2024-10-30 20:15:33 1个月"></textarea><div class="tb"><button id="tg">按文字更新记录</button></div>
 <details><summary class="mut">文本备份（无法下载时使用）</summary><textarea id="bt" rows="6" style="width:100%"></textarea><div class="tb" style="margin-top:6px"><button id="bc">复制</button><button class="d" id="br">用文本覆盖恢复</button></div></details>
 <div style="text-align:right;margin-top:8px"><button id="bx">关闭</button></div></div></div>
 <div class="ov" id="oy"><div class="md"><h2>记录浪漫城堡</h2><div class="g">
@@ -88,6 +113,9 @@ td.rc{min-width:260px}.ch[data-a]{cursor:pointer}.gr{display:flex;flex-wrap:wrap
 <div class="f"><label>开出内容 / 奖励</label><input id="cnt"></div>
 <div><label>处理状态</label><select id="csl"><option value="wait">待处理</option><option value="ct">已联系</option><option value="ok">已处理/已发放</option><option value="no">无需处理</option></select></div><div><label>备注</label><input id="crm"></div></div>
 <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button id="cno">取消</button><button class="p" id="cok">保存</button></div></div></div><datalist id="dln"></datalist>
+<div class="ov" id="oa"><div class="md"><h2 id="ah">收件地址</h2><textarea id="ap" rows="3" style="width:100%" placeholder="整段粘贴，自动拆分：张三 13800000000 广东省深圳市南山区某某路1号"></textarea>
+<div class="g" style="margin-top:8px"><div><label>收件人</label><input id="arn"></div><div><label>手机号</label><input id="aph" inputmode="tel"></div><div class="f"><label>省市区</label><input id="arg"></div><div class="f"><label>详细地址</label><input id="aad"></div><div class="f"><label><input type="checkbox" id="ask" style="width:auto"> 已向对方询问地址</label></div></div>
+<div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button id="ax">取消</button><button class="p" id="aok">保存</button></div></div></div>
 <div class="ov" id="oc"><div class="md" style="max-width:380px"><p id="cm"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cn">取消</button><button id="cy" style="color:#fff;background:var(--bad);border-color:var(--bad)">确定</button></div></div></div>
 <div id="ts"></div>
 
@@ -116,30 +144,40 @@ const GL={'':'待确认',wait:'需要·待收',got:'已收到',none:'不需要'}
 S.caps.forEach(c=>{const rs=[...c.recs].sort((a,b)=>P(a.date)-P(b.date));rs.forEach((r,i)=>{r.id=r.id||'r'+Math.random().toString(36).slice(2,9);
  if(!c.mig&&r.g===undefined){const n=c.gcnt||0;r.g=c.gneed=='no'?'none':c.gneed=='yes'?(i<n?'got':'wait'):'';if(r.g=='got'&&i==n-1){r.gd=c.gdate||'';r.gn=c.gnote||''}}});c.mig=1});save();
 const gsum=rs=>{const n=k=>rs.filter(r=>(r.g||'')==k).length,g=n('got'),w=n('wait');return '🎁 '+(g||w?(g?'已收'+g+'次':'')+(g&&w?' · ':'')+(w?'待收'+w+'次':''):n('none')==rs.length?'不需要':'待确认')};
-function list(){castle();mcal();const q=$('#q').value.trim().toLowerCase();
+let DW=null,VM=[],AL=[];
+const ren=x=>{const t=x.exp-2*DAY;return x.left>=0?'↻ 自动续费：'+F(t).slice(5)+(x.tod?' '+hms(x.tod):'')+' 起扣款':'↻ 已过到期日，请核对是否扣款成功'};
+const nameB=(c,lv)=>`<b class="nm" data-a="dw" data-i="${c.id}" style="cursor:pointer;color:${LC[lv||calc(c).lvl]}">${E(c.name)}</b>`;
+const tbl=(h,r,cls='')=>r.length?`<table class="${cls}"><thead><tr>${h.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table>`:'<div class="empty">暂无内容</div>';
+const chip=(id,r)=>`<span class="ch" data-a="er" data-i="${id}" data-r="${r.id}" title="点击修正" style="--c1:${LC[r.level]}"><b>${r.level}</b> ${r.months||1}个月 · ${r.date}${gm[r.g]||''}</span>`;
+const gline=(id,r)=>`<div class="gr">${chip(id,r)}<select data-g="g" data-i="${id}" data-r="${r.id}">${Object.keys(GL).map(k=>`<option value="${k}" ${(r.g||'')==k?'selected':''}>${GL[k]}</option>`).join('')}</select><input type="date" data-g="gd" data-i="${id}" data-r="${r.id}" value="${E(r.gd)}" title="收到日期"><input data-g="gn" data-i="${id}" data-r="${r.id}" value="${E(r.gn)}" placeholder="快递单号/备注"></div>`;
+const cp=v=>v?`<span class="cp" data-a="cp" data-v="${E(v)}" title="点击复制">${E(v)}</span>`:'—';
+const sum=c=>[c.rn,c.ph,(c.rg||'')+(c.ad||'')].filter(Boolean).join(' ');
+const ast=c=>c.rn&&c.ph&&c.ad?'已填写':c.ask?'已询问':'待询问';
+const hid=x=>x.left<-TH&&!$('#pl').checked;
+const adBox=c=>`<div class="kv">${[['收件人',c.rn],['手机号',c.ph],['省市区',c.rg],['详细地址',c.ad],['汇总',sum(c)]].map(([l,v])=>`<span>${l}</span><div>${cp(v)}</div>`).join('')}</div><button class="s" data-a="oa" data-i="${c.id}">修改地址</button>`;
+function list(){castle();mcal();month();gifts();addrs();drawer();const q=$('#q').value.trim().toLowerCase();
  let a=S.caps.map(c=>{const x=calc(c);return{c,x,s:stat(x),b:bday(c)}});
- const W={all:()=>1,act:o=>o.x.left>=0,soon:o=>o.s.k=='soon',lap:o=>o.x.left<0,bad:o=>o.s.k=='bad'||o.s.k=='warn',nog:o=>o.c.added&&!o.c.group,gf:o=>o.c.recs.some(r=>r.g=='wait'),bd:o=>o.b!==null&&o.b<=30};
- const L=[['all','全部'],['act','在舰'],['soon','7天内到期'],['lap','已断舰'],['bad','需提示续舰'],['nog','加了未进群'],['gf','舰礼待收'],['bd','30天内生日']];
- $('#st').innerHTML=L.map(([k,t])=>`<button class="chip ${FL==k?'on':''}" data-a="fl" data-i="${k}">${t}<b>${a.filter(W[k]).length}</b></button>`).join('');
- {const u=a.filter(o=>o.x.left>=0&&o.x.left<=30).sort((p,q)=>p.x.exp-q.x.exp).slice(0,10);$('#up').innerHTML=u.length?'⏳ <b>30天内到期</b>：'+u.map(o=>`${E(o.c.name)} <b style="color:var(--soon)">${xt(o.x)}</b>（${o.x.left?o.x.left+'天后':'今天'}）`).join(' ｜ '):'30天内暂无即将到期的舰长'}
- a=a.filter(W[FL]).filter(o=>!q||[o.c.name,o.c.uid,o.c.wx,o.c.qq,o.c.ml,o.c.rm,o.c.hb].join(' ').toLowerCase().includes(q));
- const so=$('#so').value;a.sort({def:(p,q)=>((q.x.left>=0)-(p.x.left>=0))||q.x.tot-p.x.tot,exp:(p,q)=>p.x.exp-q.x.exp,first:(p,q)=>P(p.x.first)-P(q.x.first),name:(p,q)=>p.c.name.localeCompare(q.c.name,'zh')}[so]);
- VIS=a.map(o=>o.c.id);upSB();$('#ls').innerHTML=a.length?`<table><thead><tr><th>舰长</th><th>状态 / 到期</th><th>累计在舰</th><th>上舰记录（等级·月数·日期）</th><th>个人信息 <button class="s" data-a="hp">${SP?'全部收起▾':'全部展开▸'}</button></th><th>舰礼 <button class="s" data-a="hg">${SG?'全部收起▾':'全部展开▸'}</button></th><th>操作</th></tr></thead><tbody>${a.map(row).join('')}</tbody></table>`:'<div class="empty">暂无记录，点“新增/续舰”，粘贴即可自动填写</div>'}
-function row({c,x,s,b}){const id=c.id,lc=LC[x.lvl];
- const fg=c.group?'<span class="tag ok">已进群</span>':c.added?'<span class="tag bl">加了·未进群</span>':'<span class="tag lap">未加好友</span>';
- const bt=b!==null&&b<=7?`<span class="tag soon">🎂${b?b+'天后':'今天'}</span>`:'';
- const rem=c.rem&&P(c.rem)>x.exp?`<span class="tag lap">已提醒 ${c.rem}</span>`:'';
- const lm=['总督','提督','舰长'].filter(l=>x.lm[l]).map(l=>`<span class="lm" style="--c1:${LC[l]}">${l}${x.lm[l]}月</span>`).join('');
- const f=(l,v)=>`<div class="f"><span>${l}</span>${E(v)||'—'}</div>`;
- const pi=SP||OP.has(id)?`${f('UID',c.uid)}${f('微信',c.wx)}${f('QQ',c.qq)}${f('邮箱',c.ml)}${f('生日',c.bd)}${f('爱好',c.hb)}${f('地址',c.ad)}${f('备注',c.rm)}<button class="s" data-a="ca" data-i="${id}">复制地址</button> <button class="s" data-a="tp" data-i="${id}">收起</button>`:`<button class="s" data-a="tp" data-i="${id}">展开 ▸</button>`;
- const go=v=>Object.keys(GL).map(k=>`<option value="${k}" ${v==k?'selected':''}>${GL[k]}</option>`).join('');
- const gi=SG||OG.has(id)?x.rs.map(r=>`<div class="gr"><span class="ch" style="--c1:${LC[r.level]}"><b>${r.level}</b> ${r.months||1}个月 · ${r.date}</span><select data-g="g" data-i="${id}" data-r="${r.id}">${go(r.g||'')}</select><input type="date" data-g="gd" data-i="${id}" data-r="${r.id}" value="${E(r.gd)}" title="收到日期" style="width:130px"><input data-g="gn" data-i="${id}" data-r="${r.id}" placeholder="备注/单号" value="${E(r.gn)}" style="width:120px"></div>`).join('')+`<button class="s" data-a="og" data-i="${id}">收起</button>`:`<button class="s" data-a="og" data-i="${id}">${gsum(x.rs)} ▸</button>`;
- return `<tr><td><div class="nm" style="color:${lc}">${SM?`<input type="checkbox" data-a="sel" data-i="${id}" ${SEL.has(id)?'checked':''} style="margin-right:6px">`:''}${E(c.name)}</div>${fg}${bt}${rem}${(n=>n?`<span class="tag bl">🏰×${n}</span>`:'')(CS().filter(z=>find(z.uid,z.name)===c).length)}</td>
- <td><span class="tag ${s.k}">${s.t}</span><div class="mut">到期：<b>${xt(x)}</b></div><div class="mut">当前连续 ${dur(x.cs)}</div></td>
- <td><b>${dur(x.tot)}</b><div class="mut">共${x.rs.length}次，断续${x.seg}段</div><div>${lm}</div></td>
- <td class="rc">${x.rs.map(r=>`<span class="ch" data-a="er" data-i="${id}" data-r="${r.id}" title="点击修正此条" style="--c1:${LC[r.level]}"><b>${r.level}</b> ${r.months||1}个月 · ${r.date}${r.tm?' '+r.tm:''}${gm[r.g]||''}</span>`).join('')}</td>
- <td>${pi}</td><td>${gi}</td>
- <td class="ac"><button class="p s" data-a="rn" data-i="${id}">续舰</button><button class="s" data-a="ed" data-i="${id}">编辑</button><button class="s" data-a="cm" data-i="${id}">提醒话术</button><button class="s" data-a="mr" data-i="${id}">已提醒</button><button class="s d" data-a="dl" data-i="${id}">删除</button></td></tr>`}
+ const W={nq:o=>!o.c.qqg,all:()=>1,act:o=>o.x.left>=0,soon:o=>o.s.k=='soon',lap:o=>o.x.left<0,bad:o=>o.s.k=='bad'||o.s.k=='warn',nog:o=>o.c.added&&!o.c.group,gf:o=>o.c.recs.some(r=>r.g=='wait'),bd:o=>o.b!==null&&o.b<=30};
+ $('#st').innerHTML=[['all','全部'],['act','在舰'],['soon','7天内到期'],['lap','已断舰'],['bad','需提示续舰'],['nog','加了未进群'],['gf','舰礼待收'],['nq','未进QQ群'],['bd','30天内生日']].map(([k,t])=>`<button class="chip ${FL==k?'on':''}" data-a="fl" data-i="${k}">${t}<b>${a.filter(W[k]).length}</b></button>`).join('');
+ const u=a.filter(o=>o.x.left>=0&&o.x.left<=30).sort((p,q)=>p.x.exp-q.x.exp);$('#up').innerHTML=u.length?'⏳ 最近到期：'+u.slice(0,4).map(o=>`${E(o.c.name)} <b>${F(o.x.exp).slice(5)}</b>`).join('　')+(u.length>4?`　等 ${u.length} 人`:''):'⏳ 30天内暂无到期';
+ a=a.filter(W[FL]).filter(o=>!q||[o.c.name,o.c.uid,o.c.rn,o.c.ph,o.c.wx,o.c.qq,o.c.ml,o.c.rm,o.c.hb].join(' ').toLowerCase().includes(q));
+ a.sort({def:(p,q)=>((q.x.left>=0)-(p.x.left>=0))||q.x.tot-p.x.tot,exp:(p,q)=>p.x.exp-q.x.exp,first:(p,q)=>P(p.x.first)-P(q.x.first),name:(p,q)=>p.c.name.localeCompare(q.c.name,'zh')}[$('#so').value]);
+ VIS=a.map(o=>o.c.id);upSB();$('#ls').innerHTML=tbl(['舰长','状态','到期时间','累计在舰','上舰记录',''],a.map(row),'main')}
+function row({c,x,s,b}){const id=c.id,w=c.recs.filter(r=>r.g=='wait').length,n=CS().filter(z=>find(z.uid,z.name)===c).length;
+ return `<tr data-a="dw" data-i="${id}"><td><div class="who"><i class="av" style="--c1:${LC[x.lvl]}">${E([...c.name][0]||'?')}</i><div><div class="nm">${SM?`<input type="checkbox" data-a="sel" data-i="${id}" ${SEL.has(id)?'checked':''} style="margin-right:6px">`:''}${E(c.name)}</div><div class="mut">${c.group?'已进群':c.added?'加了·未进群':'未加好友'}${c.qqg?' · QQ群':''}${b!==null&&b<=7?' · 🎂':''}${w?' · 🎁待收'+w:''}${n?' · 🏰'+n:''}</div></div></div></td><td><span class="tag ${s.k}">${s.t}</span>${c.rem&&P(c.rem)>x.exp?`<div class="mut">已提醒 ${c.rem}</div>`:''}</td><td>${hid(x)?'<span class="mut">长期未在舰</span>':xt(x)+(c.auto?`<div class="mut">${ren(x)}</div>`:'')}</td><td><b>${dur(x.tot)}</b><div class="mut">连续 ${dur(x.cs)}</div></td><td class="rc">${x.rs.map(r=>chip(id,r)).join('')}</td><td><button class="p s" data-a="rn" data-i="${id}">续舰</button></td></tr>`}
+function drawer(){const el=$('#dr'),c=S.caps.find(z=>z.id==DW);if(!c){el.classList.remove('on');return}const x=calc(c),id=c.id,f=(l,v)=>`<div class="f"><span>${l}</span>${cp(v)}</div>`,btn=(a,t,k='')=>`<button class="s ${k}" data-a="${a}" data-i="${id}">${t}</button> `;
+ el.innerHTML=`<div class="dh">${nameB(c,x.lvl)}<button data-a="dx">✕</button></div><div class="mut">UID ${cp(c.uid)} · 累计 ${dur(x.tot)} ${hid(x)?'':'· 到期 '+xt(x)}</div><div style="margin-top:10px">${btn('rn','续舰','p')}${btn('ed','编辑资料')}${btn('cm','提醒话术')}${btn('mr','标记已提醒')}${btn('dl','删除','d')}</div>
+ <h3>自动续费</h3><label><input type="checkbox" data-au="${id}" ${c.auto?'checked':''}> 此人开了自动续费</label>${c.auto&&!hid(x)?`<div class="mut">${ren(x)}；下一周期自 ${xt(x)} 起30天</div>${btn('rw','确认已续费 +1个月')}`:''}
+ <h3>收件地址</h3>${adBox(c)}<h3>联系方式与资料</h3>${f('微信',c.wx)}${f('QQ',c.qq)}${f('邮箱',c.ml)}${f('生日',c.bd)}${f('爱好',c.hb)}${f('备注',c.rm)}<h3>上舰记录与舰礼</h3>${x.rs.map(r=>gline(id,r)).join('')}`;el.classList.add('on')}
+function gifts(){const v=$('#gs').value,a=[];S.caps.forEach(c=>c.recs.forEach(r=>{if(v=='all'||(r.g||'')==(v=='tbd'?'':v))a.push({c,r})}));a.sort((p,q)=>q.r.date.localeCompare(p.r.date));
+ $('#gl').innerHTML=tbl(['舰长','上舰记录 · 舰礼状态 · 收到日期 · 单号'],a.map(({c,r})=>`<tr><td>${nameB(c)}</td><td>${gline(c.id,r)}</td></tr>`))}
+function addrs(){const v=$('#as').value;AL=S.caps.filter(c=>v=='all'||(v=='in'?calc(c).left>=0:v=='todo'?ast(c)!='已填写':c.recs.some(r=>r.g=='wait')));
+ $('#al').innerHTML=tbl(['舰长','收件人','手机号','省市区','详细地址','汇总（点击复制）','状态',''],AL.map(c=>`<tr><td>${nameB(c)}</td><td>${cp(c.rn)}</td><td>${cp(c.ph)}</td><td>${cp(c.rg)}</td><td>${cp(c.ad)}</td><td>${cp(sum(c))}</td><td><span class="tag">${ast(c)}</span></td><td><button class="s" data-a="oa" data-i="${c.id}">修改</button></td></tr>`))}
+function month(){const v=$('#mp').value||F(TODAY).slice(0,7);$('#mp').value=v;const[y,m]=v.split('-').map(Number),a=Date.UTC(y,m-1,1),b=Date.UTC(y,m,1),L=[],Q=[];
+ S.caps.forEach(c=>{let ov=0,best=0,lv='',nw=0;units(c).forEach(t=>{const o=Math.min(t.b,b)-Math.max(t.a,a);if(o>0){ov+=o;if(o>best){best=o;lv=t.lv}}if(t.a>=a&&t.a<b)nw++});if(ov)L.push({c,lv,nw,d:Math.round(ov/DAY)});
+  if(c.auto){const x=calc(c);if(x.left>=0)for(let e=x.exp;e-2*DAY<b;e+=30*DAY)if(e-2*DAY>=a)Q.push({c,t:e-2*DAY,e})}});
+ const od=['总督','提督','舰长'];L.sort((p,q)=>od.indexOf(p.lv)-od.indexOf(q.lv)||q.d-p.d);VM=L.map(o=>o.c.name);Q.sort((p,q)=>p.t-q.t);const dt=t=>F(t)+(t%DAY?' '+hms(t%DAY):'');
+ $('#mlist').innerHTML=`<p><b>${y}年${m}月在舰 ${L.length} 人</b>　${od.map(l=>`<span style="color:${LC[l]}">${l} ${L.filter(o=>o.lv==l).length}</span>`).join('　')}</p><div class="tw">${tbl(['舰长','等级','本月情况','本月在舰天数'],L.map(o=>`<tr><td>${nameB(o.c,o.lv)}</td><td style="color:${LC[o.lv]}">${o.lv}</td><td>${o.nw?'本月上舰 ×'+o.nw:'舰期延续'}</td><td>${o.d}天</td></tr>`))}</div><p><b>本月自动续费时间</b> <span class="mut">假设一直续费成功，按30天周期推算</span></p><div class="tw">${tbl(['舰长','预计扣款（到期前48小时起）','新周期开始'],Q.map(o=>`<tr><td>${nameB(o.c)}</td><td>${dt(o.t)}</td><td>${dt(o.e)}</td></tr>`))}</div>`}
 function toast(t){const e=$('#ts');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',1800)}
 function copy(t){const done=()=>toast('已复制');try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
  function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){toast('复制失败，请手动复制')}a.remove()}}
@@ -160,7 +198,7 @@ function parse(t){const L=t.split(/\n+/).map(l=>l.trim()).filter(Boolean),dr=/\d
  return L.length?[one(L.join('\n'))]:[]}
 const V=(i,v)=>{if(v!==undefined&&v!=='')$(i).value=v};
 const FM=[['#n','name'],['#u','uid'],['#wx','wx'],['#qq','qq'],['#ml','ml'],['#bd','bd'],['#hb','hb'],['#ad','ad'],['#rm','rm']];
-function fill(c,onlyEmpty){for(const[i,k]of FM)if(!onlyEmpty||!$(i).value)$(i).value=c?c[k]||'':'';$('#ca').checked=!!c?.added;$('#cg').checked=!!c?.group;$('#gn').value=''}
+function fill(c,onlyEmpty){for(const[i,k]of FM)if(!onlyEmpty||!$(i).value)$(i).value=c?c[k]||'':'';$('#ca').checked=!!c?.added;$('#cg').checked=!!c?.group;$('#gn').value='';$('#au').checked=!!c?.auto;$('#qg').checked=!!c?.qqg}
 function rl(c){$('#rl').innerHTML=ED.mode=='edit'?'<label class="mut">上舰记录</label>'+calc(c).rs.map(r=>`<div><span class="ch" style="--c1:${LC[r.level]}"><b>${r.level}</b> ${r.months||1}个月 · ${r.date}</span> <button class="s" data-a="er" data-i="${c.id}" data-r="${r.id}">修正</button></div>`).join(''):''}
 function openF(mode,c){ED={mode,id:c?.id};MATCH=c?.id||null;$('#ft').textContent=mode=='edit'?'编辑资料：'+c.name:mode=='renew'?'续舰：'+c.name:'新增舰长 / 续舰';
  document.querySelectorAll('.rf').forEach(e=>e.style.display=mode=='edit'?'none':'');fill(c);$('#ps').value='';$('#dt').value=F(TODAY);$('#mo').value=1;$('#tm').value='';$('#lv').value=c?calc(c).lvl:'舰长';$('#ban').style.display='none';rl(c);$('#ov').classList.add('on')}
@@ -174,7 +212,7 @@ $('#sv').onclick=()=>{const a=parse($('#ps').value);
  if(ED.mode!='edit'&&a.length>1){let k=0;for(const o of a){if(!o.name&&!o.uid)continue;let c=find(o.uid,o.name);if(!c){c={id:'c'+Date.now()+k++,name:o.name||'UID'+o.uid,uid:o.uid||'',recs:[]};S.caps.push(c)}else if(o.uid&&!c.uid)c.uid=o.uid;for(const k of['wx','qq','ml'])if(o[k]&&!c[k])c[k]=o[k];addRec(c,o)}save();$('#ov').classList.remove('on');list();toast('已批量导入');return}
  const name=$('#n').value.trim(),uid=$('#u').value.trim();if(!name&&!uid)return toast('请填写ID或UID');
  let c=ED.mode=='edit'?S.caps.find(z=>z.id==ED.id):find(uid,name);if(!c){c={id:'c'+Date.now(),recs:[]};S.caps.push(c)}
- Object.assign(c,{name:name||c.name||'UID'+uid,uid,wx:$('#wx').value.trim(),qq:$('#qq').value.trim(),ml:$('#ml').value.trim(),bd:$('#bd').value.trim(),hb:$('#hb').value.trim(),ad:$('#ad').value.trim(),rm:$('#rm').value.trim(),added:$('#ca').checked,group:$('#cg').checked});
+ Object.assign(c,{name:name||c.name||'UID'+uid,uid,wx:$('#wx').value.trim(),qq:$('#qq').value.trim(),ml:$('#ml').value.trim(),bd:$('#bd').value.trim(),hb:$('#hb').value.trim(),ad:$('#ad').value.trim(),rm:$('#rm').value.trim(),added:$('#ca').checked,group:$('#cg').checked,auto:$('#au').checked,qqg:$('#qg').checked});
  if(ED.mode!='edit')addRec(c,{date:$('#dt').value,level:$('#lv').value,months:+$('#mo').value,g:$('#gn').value,tm:$('#tm').value});
  save();$('#ov').classList.remove('on');list();toast('已保存')};
 $('#cx').onclick=()=>$('#ov').classList.remove('on');$('#add').onclick=()=>openF('new');
@@ -189,6 +227,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  else if(a=='hp'){SP=!SP;OP.clear()}else if(a=='hg'){SG=!SG;OG.clear()}
  else if(a=='er')return openR(c,b.dataset.r);
  else if(a=='cf'){CFL=id}else if(a=='ce')return openC(CS().find(z=>z.id==id));else if(a=='cd'){ask('确定删除这条浪漫城堡记录？',()=>{S.castle=CS().filter(z=>z.id!=id);save();list();toast('已删除')});return}
+ else if(a=='dw')DW=id;else if(a=='dx')DW=null;else if(a=='cna')return copy(c.name+'\t'+(c.ad||''));
+ else if(a=='rw'){const x=calc(c),t=x.left>=0?x.exp:TODAY;ask('确认 '+c.name+' 已自动续费？将从 '+F(t)+' 起增加1个月'+x.lvl,()=>{addRec(c,{date:F(t),tm:t%DAY?hms(t%DAY):'',level:x.lvl,months:1});save();list();toast('已记录续费')});return}
+ else if(a=='cp')return copy(b.dataset.v);else if(a=='oa')return openA(c);
  else if(a=='rn')return openF('renew',c);else if(a=='ed')return openF('edit',c);
  else if(a=='mr'){c.rem=F(TODAY);save();toast('已记录今天已提醒')}
  else if(a=='ca')return copy(c.ad||'');
@@ -210,7 +251,7 @@ $('#sm').onclick=()=>{SM=!SM;SEL.clear();list()};
 const dstr=()=>F(TODAY).replace(/-/g,'');
 async function dl(n,d){try{const m=window.claude?await window.claude.use('downloads'):null;if(!m){const a=document.createElement('a');a.href=URL.createObjectURL(d instanceof Blob?d:new Blob([d]));a.download=n;document.body.appendChild(a);a.click();a.remove();return toast('已导出')}await m.save({filename:n,data:d});toast('已导出')}catch(e){if(!e||e.code!='declined')toast('导出失败：'+((e&&(e.message||e.code))||''))}}
 $('#ex').onclick=()=>{if(typeof XLSX=='undefined')return toast('Excel组件未加载，请改用JSON备份');const A=[],B=[];
- S.caps.map(c=>({c,x:calc(c)})).sort((p,q)=>((q.x.left>=0)-(p.x.left>=0))||q.x.tot-p.x.tot).forEach(({c,x})=>{A.push({ID:c.name,UID:c.uid||'',微信号:c.wx||'',QQ号:c.qq||'',邮箱:c.ml||'',生日:c.bd||'',爱好:c.hb||'',收件地址:c.ad||'',备注:c.rm||'',已加工作号:c.added?'是':'否',已进群:c.group?'是':'否',当前状态:stat(x).t,累计在舰:dur(x.tot),到期日:F(x.exp)});
+ S.caps.map(c=>({c,x:calc(c)})).sort((p,q)=>((q.x.left>=0)-(p.x.left>=0))||q.x.tot-p.x.tot).forEach(({c,x})=>{A.push({ID:c.name,UID:c.uid||'',微信号:c.wx||'',QQ号:c.qq||'',邮箱:c.ml||'',生日:c.bd||'',爱好:c.hb||'',收件地址:c.ad||'',备注:c.rm||'',已加工作号:c.added?'是':'否',已进群:c.group?'是':'否',已进QQ群:c.qqg?'是':'否',收件人:c.rn||'',手机号:c.ph||'',省市区:c.rg||'',自动续费:c.auto?'是':'否',当前状态:stat(x).t,累计在舰:dur(x.tot),到期日:F(x.exp)});
   x.rs.forEach(r=>B.push({ID:c.name,UID:c.uid||'',等级:r.level,上舰日期:r.date,上舰时间:r.tm||'',月数:r.months||1,舰礼:GL[r.g||''],舰礼收到日期:r.gd||'',舰礼备注:r.gn||''}))});
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(A),'舰长');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(B),'上舰记录');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(CS().map(r=>({日期:r.date,时间:r.tm||'',开出者ID:r.name,UID:r.uid||'',内容:r.note||'',处理状态:CSL[r.st||'wait'],备注:r.rm||''}))),'浪漫城堡');
  dl('舰长名单_'+dstr()+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})]))};
@@ -219,19 +260,19 @@ const rid=()=>Math.random().toString(36).slice(2,9),GR=Object.fromEntries(Object
 const nd=v=>{v=String(v??'').trim();const t=P(v);return isNaN(t)?v:F(t)};
 function rowsIn(rows){const T=new Set();rows.forEach(o=>{const g=k=>String(o[k]??'').trim(),name=g('ID')||g('B站ID')||g('名称'),uid=g('UID')||g('uid');if(!name&&!uid)return;
  let c=find(uid,name);if(!c){c={id:'c'+Date.now()+rid(),name:name||'UID'+uid,uid,recs:[]};S.caps.push(c)}
- for(const[h,k]of[['微信号','wx'],['QQ号','qq'],['邮箱','ml'],['生日','bd'],['爱好','hb'],['收件地址','ad'],['备注','rm']])if(g(h)&&!c[k])c[k]=g(h);
- if(uid&&!c.uid)c.uid=uid;if(g('已加工作号'))c.added=g('已加工作号')=='是';if(g('已进群'))c.group=g('已进群')=='是';
+ for(const[h,k]of[['微信号','wx'],['QQ号','qq'],['邮箱','ml'],['生日','bd'],['爱好','hb'],['收件地址','ad'],['收件人','rn'],['手机号','ph'],['省市区','rg'],['备注','rm']])if(g(h)&&!c[k])c[k]=g(h);
+ if(uid&&!c.uid)c.uid=uid;if(g('已加工作号'))c.added=g('已加工作号')=='是';if(g('已进群'))c.group=g('已进群')=='是';if(g('自动续费'))c.auto=g('自动续费')=='是';if(g('已进QQ群'))c.qqg=g('已进QQ群')=='是';
  const d=nd(o['上舰日期']),lv=['舰长','提督','总督'].find(z=>g('等级').includes(z));
  if(d&&lv&&!isNaN(P(d))){const x={months:+g('月数')||1,tm:/^\d{1,2}:\d{2}/.test(g('上舰时间'))?g('上舰时间'):'',g:GR[g('舰礼')]||'',gd:nd(o['舰礼收到日期']),gn:g('舰礼备注')};let ex=c.recs.find(r=>r.date==d&&r.level==lv&&!T.has(r));if(ex)Object.assign(ex,x);else c.recs.push(ex={id:'r'+rid(),date:d,level:lv,...x});T.add(ex)}})}
 function mergeJ(d){(d.castle||[]).forEach(r=>{if(!CS().some(z=>z.id==r.id))CS().push(r)});d.caps.forEach(o=>{o.recs=(o.recs||[]).filter(r=>r.date&&r.level);let c=find(o.uid,o.name);if(!c){S.caps.push({...o,id:'c'+Date.now()+rid(),recs:[]});c=S.caps[S.caps.length-1]}
- for(const k of['uid','wx','qq','ml','bd','hb','ad','rm'])if(o[k]&&!c[k])c[k]=o[k];if(o.added)c.added=true;if(o.group)c.group=true;
+ for(const k of['rn','ph','rg','uid','wx','qq','ml','bd','hb','ad','rm'])if(o[k]&&!c[k])c[k]=o[k];if(o.added)c.added=true;if(o.group)c.group=true;if(o.auto)c.auto=true;if(o.qqg)c.qqg=true;
  const T=new Set();o.recs.forEach(r=>{const ex=c.recs.find(z=>(z.id==r.id||(z.date==r.date&&z.level==r.level))&&!T.has(z));if(ex){Object.assign(ex,{months:r.months,g:r.g,gd:r.gd,gn:r.gn,tm:r.tm||ex.tm});T.add(ex)}else{const n={...r,id:'r'+rid()};c.recs.push(n);T.add(n)}})})}
-$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const isJ=/\.json$/i.test(f.name),rd=new FileReader();
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const isJ=/\.json$/i.test(f.name),rd=new FileReader(),isT=/\.(txt|md)$/i.test(f.name);
  const run=fn=>{const go=()=>{try{fn();S.caps=S.caps.filter(c=>c.recs&&c.recs.length);S.caps.forEach(c=>c.mig=1);save();list();$('#ob').classList.remove('on');toast('导入完成，现有 '+S.caps.length+' 人')}catch(err){toast('文件格式无法识别')}};
   if($('#im').value=='o')ask('导入方式为“覆盖”：会先清空现有全部数据，确定吗？',()=>{S.caps=[];S.castle=[];go()});else go()};
- rd.onload=()=>{try{if(isJ){const d=JSON.parse(rd.result);if(!Array.isArray(d.caps))throw 0;run(()=>mergeJ(d))}
-  else{if(typeof XLSX=='undefined')return toast('Excel组件未加载，请改用JSON');const wb=XLSX.read(rd.result,{type:'array'});run(()=>wb.SheetNames.forEach(n=>{const rw=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:'',raw:false});n=='浪漫城堡'?castIn(rw):rowsIn(rw)}))}}catch(err){toast('文件格式无法识别')}e.target.value=''};
- isJ?rd.readAsText(f):rd.readAsArrayBuffer(f)};
+ rd.onload=()=>{try{if(isT){run(()=>txtIn(rd.result))}else if(isJ){const d=JSON.parse(rd.result);if(!Array.isArray(d.caps))throw 0;run(()=>mergeJ(d))}
+  else{if(typeof XLSX=='undefined')return toast('Excel组件未加载，请改用JSON');const wb=XLSX.read(rd.result,{type:'array',raw:true});run(()=>wb.SheetNames.forEach(n=>{const rw=XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:'',raw:false});n=='浪漫城堡'?castIn(rw):rowsIn(rw)}))}}catch(err){toast('文件格式无法识别')}e.target.value=''};
+ isJ||isT?rd.readAsText(f):rd.readAsArrayBuffer(f)};
 let VW='g',CFL='all',CE=null;const CS=()=>S.castle||(S.castle=[]);
 const CSL={wait:'待处理',ct:'已联系',ok:'已处理/已发放',no:'无需处理'},CSLR=Object.fromEntries(Object.entries(CSL).map(([k,v])=>[v,k]));
 function inG(c,t){let cur=0,ss=0;const sg=[];for(const r of calc(c).rs){const s=P(r.date)+tmv(r.tm),n=30*(r.months||1)*DAY;if(cur&&s<=cur)cur+=n;else{if(cur)sg.push([ss,cur]);ss=s;cur=s+n}}sg.push([ss,cur]);return sg.some(([a,b])=>t>=a&&t<=b)}
@@ -242,7 +283,7 @@ function castle(){const q=$('#cq').value.trim().toLowerCase();let a=CS().map(r=>
  a=a.filter(W[CFL]).filter(o=>!q||[o.r.name,o.r.uid,o.r.note,o.r.rm].join(' ').toLowerCase().includes(q)).sort((p,q)=>(q.r.date+(q.r.tm||'')).localeCompare(p.r.date+(p.r.tm||'')));
  const op=v=>Object.keys(CSL).map(k=>`<option value="${k}" ${v==k?'selected':''}>${CSL[k]}</option>`).join('');
  $('#cl').innerHTML=a.length?`<table><thead><tr><th>开出时间</th><th>开出者</th><th>身份</th><th>开出内容 / 奖励</th><th>处理状态</th><th>备注</th><th>操作</th></tr></thead><tbody>${a.map(({r,c,id})=>`<tr><td><b>${r.date}</b>${r.tm?' '+r.tm:''}</td><td><span class="nm" style="color:${c?LC[calc(c).lvl]:'inherit'}">${E(r.name)||'—'}</span><div class="mut">UID ${E(r.uid)||'—'}</div></td><td><span class="tag ${id.cl}">${id.t}</span></td><td>${E(r.note)||'—'}</td><td><select data-cs="st" data-i="${r.id}">${op(r.st||'wait')}</select></td><td>${E(r.rm)}</td><td class="ac"><button class="s" data-a="ce" data-i="${r.id}">编辑</button><button class="s d" data-a="cd" data-i="${r.id}">删除</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">还没有浪漫城堡记录，点“记录浪漫城堡”添加</div>'}
-function setV(v){VW=v;for(const[k,id]of[['g','gv'],['c','cv'],['m','mv']])$('#'+id).style.display=v==k?'':'none';for(const[k,id]of[['g','t1'],['c','t2'],['m','t3']])$('#'+id).classList.toggle('on',v==k)}
+function setV(v){VW=v;DW=null;drawer();for(const[k,p,t]of[['g','gv','t1'],['c','cv','t2'],['m','mv','t3'],['f','fv','t4'],['a','av','t5']]){$('#'+p).style.display=v==k?'':'none';$('#'+t).classList.toggle('on',v==k)}}
 $('#t1').onclick=()=>setV('g');$('#t2').onclick=()=>setV('c');$('#t3').onclick=()=>setV('m');$('#mr').onchange=mcal;$('#cq').oninput=castle;$('#cadd').onclick=()=>openC();
 function chint(){const n=$('#cnm').value.trim(),u=$('#cuid').value.trim(),c=find(u,n),b=$('#chn'),d=P($('#cdt').value);
  if(c){if(!u&&c.uid)$('#cuid').value=c.uid;if(!n)$('#cnm').value=c.name;const x=calc(c);b.style.display='block';b.textContent=`匹配到舰长：${c.name}（${x.lvl}）。该日期${isNaN(d)?'':inG(c,d)?'他在舰 ✓':'他已断舰/尚未上舰'}。`}else b.style.display=(n||u)?'block':'none',b.textContent='未在舰长名单中，将记为非舰长。'}
@@ -272,5 +313,33 @@ function mcal(){const mi=t=>{const d=new Date(t);return d.getUTCFullYear()*12+d.
    return `<td><i class="cz${nw}" title="${y}年${mo}月 · 未在舰"></i></td>`}).join('');
   return `<tr><td class="n"><b style="color:${LC[x.lvl]}">${E(c.name)}</b> <span class="mut">共${u.length}个月</span></td>${cells}</tr>`}).join('');
  $('#mc').innerHTML=`<table class="mt"><thead><tr><th></th>${yr.map(g=>`<th class="y" colspan="${g.n}">${g.y}年</th>`).join('')}</tr><tr><th></th>${ms.map(m=>`<th>${m%12+1}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`}
+$('#t4').onclick=()=>setV('f');$('#t5').onclick=()=>setV('a');$('#gs').onchange=gifts;$('#as').onchange=addrs;$('#mp').onchange=month;
+const goM=n=>{const d=new Date(TODAY);$('#mp').value=F(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n,1)).slice(0,7);month()};$('#m0').onclick=()=>goM(0);$('#m1').onclick=()=>goM(1);
+$('#mcp').onclick=()=>copy(VM.join('\n'));$('#acp').onclick=()=>copy(AL.map(c=>c.name+'\t'+(c.ad||'').replace(/\n/g,' ')).join('\n'));
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.ad){S.caps.find(z=>z.id==d.ad).ad=e.target.value.trim();save();toast('地址已保存')}else if(d.au){S.caps.find(z=>z.id==d.au).auto=e.target.checked;save();list()}});
+function splitAd(t){const o={};let m=/(?<!\d)(1[3-9]\d[- ]?\d{4}[- ]?\d{4})(?!\d)/.exec(t);if(m){o.ph=m[1].replace(/[- ]/g,'');t=t.replace(m[0],' ')}
+ m=/(?:收件人|收货人|姓名)\s*[:：]?\s*([^\s,，;；]+)/.exec(t);if(m){o.rn=m[1];t=t.replace(m[0],' ')}
+ const p=t.replace(/(手机号?码?|电话|联系方式|详细地址|收货地址|收件地址|所在地区|地址)\s*[:：]?/g,' ').split(/[\s,，;；]+/).filter(Boolean);
+ if(!o.rn){const i=p.findIndex(w=>/^[\u4e00-\u9fa5·]{2,4}$/.test(w)&&!/[省市区县镇路街号]$/.test(w));if(i>=0)o.rn=p.splice(i,1)[0]}
+ const r=p.join('');m=/^((?:[^省市区]{2,8}?(?:省|自治区))?(?:[^市州]{2,8}?(?:市|自治州|地区|盟))?(?:[^区县市旗]{1,8}?(?:区|县|市|旗))?)(.*)$/.exec(r);
+ if(m&&m[1]){o.rg=m[1];o.ad=m[2]}else o.ad=r;return o}
+let AC=null;const AF=['rn','ph','rg','ad'];
+function openA(c){AC=c;$('#ah').textContent=c.name+' 的收件地址';$('#ap').value='';AF.forEach(k=>$('#a'+k).value=c[k]||'');$('#ask').checked=!!c.ask;$('#oa').classList.add('on')}
+$('#ap').oninput=e=>{const o=splitAd(e.target.value);AF.forEach(k=>$('#a'+k).value=o[k]||'')};
+$('#ax').onclick=()=>$('#oa').classList.remove('on');$('#aok').onclick=()=>{AF.forEach(k=>AC[k]=$('#a'+k).value.trim());AC.ask=$('#ask').checked;save();$('#oa').classList.remove('on');list();toast('地址已保存')};
+$('#pl').onchange=list;
+const flat=()=>S.caps.flatMap(c=>c.recs.map(r=>({ID:c.name,UID:c.uid||'',等级:r.level,上舰日期:r.date,上舰时间:r.tm||'',月数:r.months||1,舰礼:GL[r.g||''],舰礼收到日期:r.gd||'',舰礼备注:r.gn||'',微信号:c.wx||'',QQ号:c.qq||'',邮箱:c.ml||'',收件人:c.rn||'',手机号:c.ph||'',省市区:c.rg||'',收件地址:c.ad||'',生日:c.bd||'',爱好:c.hb||'',备注:c.rm||'',已加工作号:c.added?'是':'否',已进群:c.group?'是':'否',已进QQ群:c.qqg?'是':'否',自动续费:c.auto?'是':'否'})));
+const csv=rows=>rows.length?'\ufeff'+[Object.keys(rows[0]),...rows.map(Object.values)].map(a=>a.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n'):'';
+$('#ec').onclick=()=>dl('舰长记录_'+dstr()+'.csv',csv(flat()));
+$('#et').onclick=()=>dl('舰长记录_'+dstr()+'.txt',flat().map(o=>[`ID：${o.ID}`,o.UID&&'uid:'+o.UID,o.等级,(o.上舰日期+' '+o.上舰时间).trim(),o.月数+'个月',o.QQ号&&'QQ：'+o.QQ号,o.微信号&&'微信：'+o.微信号,o.邮箱].filter(Boolean).join('\t')).join('\n'));
+$('#em').onclick=()=>dl('舰长名单_'+dstr()+'.md','| ID | UID | 累计 | 上舰记录 |\n|---|---|---|---|\n'+S.caps.map(c=>`| ${c.name.replace(/\|/g,'/')} | ${c.uid||''} | ${dur(calc(c).tot)} | ${calc(c).rs.map(r=>r.level+' '+r.date+' ×'+(r.months||1)).join('；')} |`).join('\n'));
+$('#acsv').onclick=()=>AL.length?dl('发货表_'+dstr()+'.csv',csv(AL.map(c=>({ID:c.name,收件人:c.rn||'',手机号:c.ph||'',省市区:c.rg||'',详细地址:c.ad||'',汇总:sum(c)})))):toast('当前列表为空');
+$('#acp').onclick=()=>copy(AL.map(c=>c.name+'\t'+sum(c)).join('\n'));
+function txtIn(t){const T=new Set();let n=0;t.split(/\n+/).filter(l=>/\d{4}\s*[-/.年]\s*\d{1,2}\s*[-/.月]\s*\d{1,2}/.test(l)).forEach(l=>{const o=one(l.replace(/×\s*(\d+)/,'$1个月'));if(!o.date||(!o.name&&!o.uid))return;
+ let c=find(o.uid,o.name);if(!c){c={id:'c'+Date.now()+rid(),name:o.name||'UID'+o.uid,uid:o.uid||'',recs:[]};S.caps.push(c)}
+ for(const k of['uid','wx','qq','ml'])if(o[k])c[k]=o[k];
+ const lv=o.level||'舰长';let r=c.recs.find(z=>z.date==o.date&&z.level==lv&&(!o.tm||!z.tm||z.tm==o.tm)&&!T.has(z));
+ if(!r){r={id:'r'+rid(),date:o.date,level:lv,months:o.months||1,g:'',tm:o.tm||''};c.recs.push(r)}else{if(o.months)r.months=o.months;if(o.tm)r.tm=o.tm}T.add(r);n++});if(!n)throw 0}
+$('#tg').onclick=()=>{try{txtIn($('#tx').value);save();$('#tx').value='';$('#ob').classList.remove('on');list();toast('已按文字更新记录')}catch(e){toast('没有识别到带日期和ID的行')}};
 list();
 </script></body></html>
